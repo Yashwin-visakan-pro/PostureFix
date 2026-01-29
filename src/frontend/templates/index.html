@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PostureFix - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PostureFix</h1>
+            <p>Real-time Posture Monitoring & Correction</p>
+        </header>
+
+        <main>
+            <!-- Status Panel -->
+            <section class="panel status-panel">
+                <h2>Current Status</h2>
+                <div class="status-display" id="statusDisplay">
+                    <div class="status-indicator" id="statusIndicator"></div>
+                    <div class="status-text">
+                        <h3 id="statusText">Loading...</h3>
+                        <p id="statusTime"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Metrics Panel -->
+            <section class="panel metrics-panel">
+                <h2>Posture Metrics</h2>
+                <div class="metrics-grid">
+                    <div class="metric">
+                        <label>Torso Angle</label>
+                        <div class="metric-value" id="torsoAngle">--</div>
+                        <div class="metric-unit">degrees</div>
+                    </div>
+                    <div class="metric">
+                        <label>Shoulder Balance</label>
+                        <div class="metric-value" id="shoulderDiff">--</div>
+                        <div class="metric-unit">pixels</div>
+                    </div>
+                    <div class="metric">
+                        <label>Feedback Intensity</label>
+                        <div class="metric-value" id="feedbackIntensity">--</div>
+                        <div class="metric-unit">%</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Session Stats -->
+            <section class="panel stats-panel">
+                <h2>Session Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat">
+                        <label>Good Posture Time</label>
+                        <div class="stat-value" id="goodPostureTime">0s</div>
+                    </div>
+                    <div class="stat">
+                        <label>Bad Posture Time</label>
+                        <div class="stat-value" id="badPostureTime">0s</div>
+                    </div>
+                    <div class="stat">
+                        <label>Good Posture %</label>
+                        <div class="stat-value" id="goodPosturePercent">0%</div>
+                    </div>
+                    <div class="stat">
+                        <label>Frames Processed</label>
+                        <div class="stat-value" id="totalFrames">0</div>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </section>
+
+            <!-- Configuration Panel -->
+            <section class="panel config-panel">
+                <h2>Configuration</h2>
+                <div class="config-group">
+                    <label for="torsoThreshold">Torso Angle Threshold (degrees):</label>
+                    <input type="number" id="torsoThreshold" min="5" max="45" step="1" value="20">
+                    <button onclick="updateThresholds()">Update</button>
+                </div>
+                <div class="config-group">
+                    <label for="shoulderThreshold">Shoulder Difference Threshold (pixels):</label>
+                    <input type="number" id="shoulderThreshold" min="1" max="20" step="1" value="5">
+                    <button onclick="updateThresholds()">Update</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>PostureFix v0.1.0 | Real-time Posture Monitoring</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>

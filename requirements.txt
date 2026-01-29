@@ -1,0 +1,8 @@
+opencv-python==4.8.1.78
+mediapipe==0.10.9
+numpy==1.24.3
+Flask==3.0.0
+python-dotenv==1.0.0
+protobuf==3.20.0
+tensorflow==2.13.0
+google-protobuf==4.23.4
